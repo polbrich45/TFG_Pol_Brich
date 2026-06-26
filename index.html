@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TFG – fantasIA · Pol Bravo</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f8f9fa;
+      --surface:   #ffffff;
+      --border:    #e1e4e8;
+      --accent:    #1a73e8;
+      --accent-dk: #1558b0;
+      --text:      #24292e;
+      --muted:     #586069;
+      --tag-bg:    #e8f0fe;
+      --tag-txt:   #1a73e8;
+      --radius:    10px;
+      --shadow:    0 1px 6px rgba(0,0,0,.08), 0 2px 20px rgba(0,0,0,.05);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── Container ────────────────────────────────────────────── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* ── Hero header ──────────────────────────────────────────── */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2.2rem 2.4rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .hero-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-txt);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .2rem .6rem;
+      border-radius: 20px;
+    }
+
+    /* ── Section card ─────────────────────────────────────────── */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    /* ── Summary (clickable header) ───────────────────────────── */
+    .section-card summary {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: 1rem 1.4rem;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background .15s;
+    }
+    .section-card summary::-webkit-details-marker { display: none; }
+    .section-card summary:hover { background: #f6f8fa; }
+
+    .s-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .s-icon.blue   { background: #e8f0fe; }
+    .s-icon.green  { background: #e6f4ea; }
+    .s-icon.orange { background: #fce8b2; }
+    .s-icon.purple { background: #f3e8fd; }
+
+    .chevron {
+      margin-left: auto;
+      font-size: .8rem;
+      color: var(--muted);
+      transition: transform .25s;
+    }
+    details[open] .chevron { transform: rotate(180deg); }
+
+    /* ── Body of expanded section ─────────────────────────────── */
+    .section-body {
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.4rem 1.2rem;
+    }
+
+    /* ── Link list ────────────────────────────────────────────── */
+    .link-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .link-list li a {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: .95rem;
+      padding: .45rem .7rem;
+      border-radius: 6px;
+      transition: background .15s, color .15s;
+    }
+    .link-list li a:hover {
+      background: var(--tag-bg);
+      color: var(--accent-dk);
+    }
+    .link-list li a .licon { font-size: 1rem; }
+    .link-list li a .badge {
+      margin-left: auto;
+      font-size: .7rem;
+      background: #e1e4e8;
+      color: var(--muted);
+      padding: .1rem .45rem;
+      border-radius: 20px;
+    }
+
+    /* ── Placeholder note ─────────────────────────────────────── */
+    .placeholder {
+      background: #fffbea;
+      border: 1px dashed #f0c040;
+      border-radius: 6px;
+      padding: .6rem 1rem;
+      font-size: .85rem;
+      color: #7a5c00;
+      margin-bottom: .6rem;
+    }
+
+    /* ── Change log ───────────────────────────────────────────── */
+    .changelog {
+      font-size: .9rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .changelog p { margin-bottom: .4rem; }
+    .changelog .intro { color: var(--text); margin-bottom: .8rem; }
+    .changelog .item {
+      display: flex;
+      gap: .6rem;
+      padding: .3rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .changelog .item:last-child { border-bottom: none; }
+    .changelog .item .label {
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      min-width: 130px;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <div class="hero">
+    <div class="hero-top">
+      <div class="hero-icon">⚽</div>
+      <div>
+        <h1><span>fantasIA</span> – TFG</h1>
+        <div class="hero-meta">Pol Bravo · Curs 2024–2025</div>
+      </div>
+    </div>
+    <p class="hero-desc">
+      Plataforma de predicció de jugadors de La Liga per a fantasy football, basada en
+      models de Machine Learning (xarxes neuronals LSTM), un backend Django REST i
+      un frontend React. El sistema recull estadístiques en temps real, preprocessa
+      les dades i genera prediccions de puntuació per a cada jornada.
+    </p>
+    <div class="tags">
+      <span class="tag">Python · Django</span>
+      <span class="tag">React</span>
+      <span class="tag">TensorFlow / Keras</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Machine Learning</span>
+      <span class="tag">REST API</span>
+      <span class="tag">La Liga</span>
+    </div>
+  </div>
+
+  <!-- ── Informes ────────────────────────────────────────────── -->
+  <details class="section-card" open>
+    <summary>
+      <span class="s-icon blue">📄</span>
+      Informes de Seguiment
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="section-body">
+      <div class="placeholder">
+        ℹ️ Afegeix aquí els enllaços als informes un cop els tinguis disponibles.
+      </div>
+      <ul class="link-list">
+        <li><a href="InformesSeguiment/Seguiment1.pdf"><span class="licon">📑</span> Informe Seguiment 1 <span class="badge">.pdf</span></a></li>
+        <li><a href="InformesSeguiment/Seguiment2.pdf"><span class="licon">📑</span> Informe Seguiment 2 <span class="badge">.pdf</span></a></li>
+        <li><a href="InformesSeguiment/Seguiment3.pdf"><span class="licon">📑</span> Informe Seguiment 3 <span class="badge">.pdf</span></a></li>
+        <li><a href="InformesSeguiment/Seguiment4.pdf"><span class="licon">📑</span> Informe Seguiment 4 <span class="badge">.pdf</span></a></li>
+        <li><a href="Article/ArticleTFG.pdf"><span class="licon">📘</span> Article / Memòria Final <span class="badge">.pdf</span></a></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ── Presentació ─────────────────────────────────────────── -->
+  <details class="section-card">
+    <summary>
+      <span class="s-icon orange">🎤</span>
+      Presentació
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="section-body">
+      <div class="placeholder">
+        ℹ️ Afegeix aquí l'arxiu de presentació un cop estigui preparat.
+      </div>
+      <ul class="link-list">
+        <li><a href="Presentacio/PresentacioTFG.pptx"><span class="licon">📊</span> Presentació TFG <span class="badge">.pptx</span></a></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ── Codi ────────────────────────────────────────────────── -->
+  <details class="section-card" open>
+    <summary>
+      <span class="s-icon green">💻</span>
+      Codi Font
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="section-body">
+      <ul class="link-list">
+        <li>
+          <a href="CodiTFG.zip">
+            <span class="licon">📦</span>
+            Descarregar codi font (ZIP)
+            <span class="badge">~237 KB</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/polbr/fantasIA_project" target="_blank" rel="noopener">
+            <span class="licon">🐙</span>
+            Repositori GitHub
+            <span class="badge">extern</span>
+          </a>
+        </li>
+      </ul>
+      <details style="margin-top:1rem;">
+        <summary style="cursor:pointer; font-size:.85rem; color:var(--muted); padding:.3rem 0;">
+          Contingut del ZIP ▾
+        </summary>
+        <div style="margin-top:.6rem; font-size:.82rem; color:var(--muted); line-height:1.8; padding-left:.5rem;">
+          <strong>Backend (Django)</strong><br>
+          &nbsp;· <code>manage.py</code>, <code>requirements.txt</code><br>
+          &nbsp;· <code>fantasIA/</code> – settings, urls, wsgi/asgi<br>
+          &nbsp;· <code>myapp/models.py</code> – models de base de dades<br>
+          &nbsp;· <code>myapp/views.py</code> – endpoints REST<br>
+          &nbsp;· <code>myapp/serializers.py</code><br>
+          &nbsp;· <code>myapp/laliga_*.py</code> – ingesta de dades, preprocessat, model i predicció<br>
+          &nbsp;· <code>myapp/migrations/</code> – migracions de Django<br>
+          &nbsp;· <code>evaluacion_walkforward.py</code> – avaluació del model<br>
+          &nbsp;· <code>resultados_walkforward.csv</code> – resultats d'avaluació<br>
+          <br>
+          <strong>Frontend (React)</strong><br>
+          &nbsp;· <code>front_end/src/</code> – components, pàgines, context, navegació<br>
+          <br>
+          <em>Exclòs: base de dades, entorn virtual, arxiu .env amb credencials, dades raw de jugadors.</em>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- ── Llista de canvis ────────────────────────────────────── -->
+  <details class="section-card">
+    <summary>
+      <span class="s-icon purple">🗒️</span>
+      Llista de Canvis i Iteracions
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="section-body">
+      <div class="changelog">
+        <p class="intro">
+          Per al treball hem seguit un esquema d'iteracions en què jo omplo el document i
+          el tutor me'l retorna amb comentaris. Després de retornar-lo corregit, repetim el procés.
+        </p>
+        <div class="item">
+          <span class="label">Seguiment 1</span>
+          <span>Redacció de la introducció i estat de l'art. (1 iteració)</span>
+        </div>
+        <div class="item">
+          <span class="label">Seguiment 2</span>
+          <span>Millora de la introducció i estat de l'art i redacció dels objectius. (3 iteracions)</span>
+        </div>
+        <div class="item">
+          <span class="label">Seguiment 3</span>
+          <span>Millora dels objectius, redacció de metodologia, experiments i resultats, inici dels annexes. (4 iteracions)</span>
+        </div>
+        <div class="item">
+          <span class="label">Seguiment 4</span>
+          <span>Millora global del document, redacció de l'explicació de les dades, inserció de figures per millorar l'explicabilitat. (4 iteracions)</span>
+        </div>
+        <div class="item">
+          <span class="label">Article Final</span>
+          <span>Últims ajustos, relectura final per detectar errades i entrega. (2 iteracions)</span>
+        </div>
+      </div>
+    </div>
+  </details>
+
+</div><!-- /container -->
+
+<footer>
+  <p>fantasIA · TFG · Pol Bravo · 2025</p>
+</footer>
+
+</body>
+</html>

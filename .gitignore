@@ -1,0 +1,67 @@
+# Python / Django
+env/
+venv/
+.venv/
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Secrets and local config
+.env
+.env.*
+front_end/.env
+front_end/.env.*
+
+# Databases
+db.sqlite3
+*.sqlite3
+
+# Local export/delivery folder (do not version)
+TFG_Pol_Brich/
+
+# Django generated files
+media/
+staticfiles/
+
+# Node / frontend build artifacts
+node_modules/
+front_end/node_modules/
+front_end/public/
+front_end/build/
+front_end/dist/
+front_end/.next/
+*.tsbuildinfo
+
+# Heavy generated evaluation artifacts
+evaluacion_walkforward*.png
+
+# Raw/large data files
+myapp/data/
+data/
+resultados_walkforward.csv
+
+# Heavy static image/media assets
+front_end/public/noticias/
+front_end/public/Players/
+front_end/public/Equipos/
+front_end/public/Clickable/
+front_end/public/cross_tick/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+*.bak
+*.tmp
+.idea/
+.vscode/
+.history/

@@ -1,0 +1,179 @@
+@font-face {
+    font-family: 'Jersey M54';
+    src: url('../../public/fonts/jersey-m54.ttf') format('truetype');
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: #0A1F3A;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: 'Jersey M54', sans-serif;
+    width: 100%;
+    z-index: 1000;
+    height: 80px;
+    overflow: hidden;
+    border-bottom: 1px solid #339EB2;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 5rem;
+    color: #f8f8ff;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.ia {
+    color: #177f5a;
+}
+
+.logoimg {
+    width: calc(95px + 15px); /* Más grande el logo */
+    height: auto;
+    margin-left: 5px;
+}
+
+/* Menú de navegación desplegable desde la derecha */
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 20%; /* Cambiado a 20% del ancho de la página */
+    background-color: #e6e6e6;
+    padding: 30px;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    transform: translateX(100%);
+    transition: transform 1s ease-in-out, opacity 0.5s ease-in-out;
+    opacity: 0;
+}
+
+.nav-menu.open {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.nav-menu img {
+    width: 60%; /* Más grande el logo del menú */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-size: 1.2rem;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.nav-menu a:hover {
+    color: #f8f8ff;
+}
+
+/* Estilo del botón de menú */
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #f8f8ff;
+    z-index: 1002;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+/* Secciones principales y estilo de featured box */
+.main-featured-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 10px;
+    text-align: center;
+    margin-top: 81px;
+    background-color: #000;
+}
+
+.main-featured-box h2 {
+    margin: 0;
+    font-size: 35px;
+    color: #f8f8ff;
+}
+
+.main-featured-box img {
+    width: 55px;
+    height: auto; 
+}
+
+/* Navegación lateral */
+.nav-left, .nav-right {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-left a, .nav-right a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.85rem;
+}
+
+/* Media queries para diferentes tamaños de pantalla */
+@media (max-width: 768px) {
+    .header {
+        padding: 10px 15px; /* Ajuste para pantallas pequeñas */
+    }
+
+    .menu-toggle {
+        right: 7.5px; /* Más pegado a la derecha en pantallas pequeñas */
+        font-size: 2rem; /* Hacer el botón más grande */
+    }
+
+    .nav-menu {
+        width: 30%; /* Ancho para tablets o pantallas medianas */
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 10px 10px;
+    }
+
+    .menu-toggle {
+        right:4px; /* Muy pegado a la derecha en pantallas extra pequeñas */
+        font-size: 1.55rem; /* Tamaño aún mayor del icono */
+    }
+
+    .logoimg {
+        width: calc(80px + 15px); /* Reducido el logo en móviles */
+        height: auto;
+        margin-left: 5px;
+    }
+
+    .nav-menu {
+        width: 40%; /* Más espacio en pantallas móviles pequeñas */
+        padding: 15px;
+    }
+
+    .nav-menu img {
+        width: 70%; /* Ajustar el logo del menú en pantallas pequeñas */
+    }
+    .logo{
+        font-size: 4rem;
+    }
+}

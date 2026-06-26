@@ -1,0 +1,26 @@
+
+/* GoogleAd.css */
+.ad-container {
+    margin: 20px 0;
+    margin-left: 5px;
+    margin-right:5px;
+    overflow: hiddenn;       /* Oculta cualquier cosa que sobresalga */
+    box-sizing: border-box; 
+    position: relative;
+  }
+  
+  .adsbygoogle {
+    width: 100% !important;
+    min-width: 300px !important;
+    min-height: 250px !important; 
+    width: 100% !important;          /* Obliga al anuncio a usar el ancho del contenedor */      /* Máximo al 100% del contenedor */
+    height: auto !important;         /* Ajusta la altura automáticamente */
+    overflow: hidden !important;     /* Asegura que nada sobresalga */
+    display: block !important;/* Altura mínima para anuncios horizontales */
+    margin: 0 !important;     /* Elimina márgenes por defecto */
+    padding: 0 !important;  
+  }
+  
+ 
+  
+  
